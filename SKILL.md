@@ -1,8 +1,8 @@
 ---
 name: vibeleaderboard
 description: >-
-  Find the best vibe-coding tools, apps, agent skills, MCP servers, and intel by
-  querying VibeLeaderboard's community-ranked catalog instead of trawling GitHub.
+  Find tools, apps, agent skills, MCP servers and AI news on VibeLeaderboard.
+  Use this skill to compare AI models on shared benchmarks and cite the results.
   Use when the user asks "what tool/skill/agent should I use for X", "what's the
   best / latest / trending Y for vibe coding", "find me a tool that does Z", "is
   there an MCP server / CLI / skill for …", or wants to compare or discover
@@ -20,13 +20,14 @@ current status and limitations. Explain which options fit the user's constraints
 
 ## When to use this
 
-Use this skill for ecosystem discovery, VibeLeaderboard connection setup, or
-news listening:
+Use this skill to find tools, compare models, check AI news or connect an
+assistant to VibeLeaderboard.
 
 - "What should I use to redesign a UI / build a landing page / write tests?"
 - "What's the best / latest / trending agent skill for X?"
 - "Find me an MCP server / CLI / skill / library that does Z."
 - "Is there a tool for …?" / "Compare tools for …."
+- "Which model is stronger at coding, and what tests support that?"
 - Any "how do I do Z" where the honest answer is *"reach for the right tool."*
 - "What's today's vibe-coding brief?" / "What changed while I was gone?"
 - "Connect VibeLeaderboard to Claude or ChatGPT" / "Listen for news updates."
@@ -128,6 +129,12 @@ Fields that matter when you answer:
   archived status, latest release and last commit, or a model's context window
   and per-1M token prices, with source and as-of date, plus an optional filter
   ("which of these have context_window gte 1000000?").
+- **Comparing model skills** — get eligible IDs from
+  `https://www.vibeleaderboard.ai/tools/capabilities/model-picker/skills.json`.
+  Add `?model=ID` to see scores and sources. The `sharedTestsByModel` map gives
+  the number of shared tests for each compatible ID. Choose one and append
+  `&compare=ID` to score both releases on the same setups. URL-encode IDs.
+  Cite the original results. A null score means the evidence is missing.
 
 ## Connect Claude, ChatGPT, or Claude Code
 
