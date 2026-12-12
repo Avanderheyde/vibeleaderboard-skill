@@ -5,10 +5,9 @@ coding agent to discover **vibe-coding tools, skills, agents, MCP servers, and
 current Intel**, and consume durable news events from
 [VibeLeaderboard](https://www.vibeleaderboard.ai)'s maintained catalog — instead of trawling GitHub or guessing from memory.
 
-Ask *"what should I use to redesign a UI?"* or *"what's the best agent skill for
-writing tests?"* and the agent calls the search API and answers with ranked
-results, the curated reasoning for each, the literal install command, and a
-maintained/freshness signal.
+Ask *"what should I use to redesign a UI?"* or *"which tools can help me
+write tests?"* The agent checks candidates against your constraints and links
+to the tools it recommends.
 
 ## What it does
 
@@ -16,12 +15,11 @@ maintained/freshness signal.
   `GET https://www.vibeleaderboard.ai/api/v1/apps?search=…` (CORS-open,
   120 req/min/IP after access is granted). REST reads may require a Bearer API
   key or x402 payment when enforcement is enabled.
-- Presents results in ranked order with `why` (curated reasoning),
-  `how_to_install`, `agent_ready` flags, and a `maintained` signal.
-- Falls back to `/top` for trending, `/apps/{id}` for detail + intel articles,
-  and the MCP server at `POST /api/mcp` when connected.
-- Uses the 13 anonymous MCP tools for taxonomy-aware discovery, Intel search,
-  briefs, ecosystem changes, and the durable `get_events` feed.
+- Distinguishes semantic matches from unscored keyword results and checks
+  maintenance, limitations and setup details before recommending a tool.
+- Uses `/top` for trending and `/apps/{id}` for detail and related articles.
+- Uses MCP at `POST /api/mcp` for tool discovery, Intel search, briefs,
+  ecosystem changes and the durable `get_events` feed.
 - Explains how a user-operated listener can resume from a saved cursor and
   dispatch news events to an authorized agent workflow.
 
