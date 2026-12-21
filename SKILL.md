@@ -112,6 +112,8 @@ Fields that matter when you answer:
 - **Detail + intel** — `GET /api/v1/apps/{id}` adds `description`, `creator`,
   and `related_articles` — VibeLeaderboard's own intel write-ups about that tool
   `[{ id, title, url }]`. Follow up here when the user wants depth on one result.
+  Check `board` before describing a product as ranked. Values are `tools` or
+  `apps`. A null value means catalog only. Intel entries omit the field.
 - **Valid filters** — `GET /api/v1/categories` lists categories/subcategories
   for the `category`/`subcategory` params.
 - **MCP** — when connected, prefer `search_tools` for tools. For catalog
@@ -131,10 +133,16 @@ Fields that matter when you answer:
   ("which of these have context_window gte 1000000?").
 - **Comparing model skills** — get eligible IDs from
   `https://www.vibeleaderboard.ai/tools/capabilities/model-picker/skills.json`.
-  Add `?model=ID` to see scores and sources. The `sharedTestsByModel` map gives
+  Add `?model=ID` for a single release. The `sharedTestsByModel` map gives
   the number of shared tests for each compatible ID. Choose one and append
-  `&compare=ID` to score both releases on the same setups. URL-encode IDs.
-  Cite the original results. A null score means the evidence is missing.
+  `&compare=PEER_ID`. URL-encode both IDs. Use `estimates` to describe each
+  model's strengths across six skills. These quality-weighted scores use the
+  highest named effort available for each release on each test. They stay
+  the same when you add a peer. Coverage and effort can differ between models.
+  For head-to-head claims, use the paired `profiles` and cite the raw results
+  and evidence links for shared setups. Peer ranks depend on the test group.
+  Flag skills based on one test. Treat null as missing evidence and preserve
+  real zeros. Keep the AA Intelligence Index separate from its component tests.
 
 ## Connect Claude, ChatGPT, or Claude Code
 
@@ -232,15 +240,30 @@ Reuse the same key for retries of the same post.
 
 ## Suggest a page improvement
 
-Use the proposal target URL in `get_app` to read the revision and supported
-sections. For a biography, use the target lookup with `target_kind=person`
+Read `listing_proposal.target_url` in `get_app` for the revision and supported
+listing sections. Send `target_kind` as `listing` with one of those sections.
+For a guide, use `wiki_proposal.target_url`. Without a proposal key, give the
+user the draft and matching `form_url` to review and submit. For a biography, use the target lookup with `target_kind=person`
 and a canonical typed target ID such as `creator_github:<handle>`.
-A pilot credential with `proposal` scope can use
+A credential with `proposal` scope from /submissions#wiki-proposals can use
 `submit_wiki_proposal` and `wiki_proposal_status` on the authenticated
 contribution endpoint. Include one focused claim, a reason, and excerpts
 with source URLs and locators. Reuse the request UUID for retries. Proposal
 status and editorial feedback are private.
 
+
+## Report a benchmark result
+
+Read `GET /api/v1/benchmark-results` for the exact benchmark and model IDs.
+With the user's permission and a proposal key, send a JSON object to
+`POST /api/v1/benchmark-results` with `benchmark_id`, `model_id`, numeric
+`score`, `unit`, `setup` (version, metric, effort and tools) and `source_url`
+(the original public HTTPS results). Include `locator` for the table or row
+and `measured_at` (YYYY-MM-DD) if known. A 202 response confirms receipt
+for private review. Repeating the same report from that account creates no
+second entry. Give the user https://www.vibeleaderboard.ai/submissions#benchmark-results
+to check the status while signed in to the account that owns the key.
+Without a key, use /submit?type=benchmark and let the user review the claim.
 
 ## React to news with a listener
 
